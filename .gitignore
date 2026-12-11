@@ -1,0 +1,11 @@
+# Catatan pribadi dan rencana belajar (tetap lokal)
+CLAUDE.md
+ROADMAP.md
+roadmap-sh-konten.json
+
+# Hasil build dan cache
+graphify-out/
+__pycache__/
+*.pyc
+.venv/
+**/lab/modbus-client
