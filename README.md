@@ -1,61 +1,85 @@
-# Industrial Software OT/IT
+# OT/IT from scratch
 
-Catatan belajar dan kode untuk menyambungkan PLC dan mesin pabrik ke software, mulai dari membaca register lewat Modbus sampai menyimpan datanya ke database, menampilkannya di dashboard, lalu memakainya untuk AI.
+Learn to connect factory machines to software, starting from a web developer's point of view. You begin by reading one number from a simulated PLC and end with a small monitoring system, a dashboard, and AI on top of real production data.
 
-OT (operational technology) adalah dunia mesin, sensor, dan PLC di lantai pabrik. IT adalah dunia backend, database, dan dashboard di kantor. Repo ini mencatat proses belajar menjembatani keduanya dari sisi seorang developer web. Semua latihan berjalan di laptop Linux dengan simulator, tanpa perlu membeli hardware.
+![The automation pyramid, from sensors and PLCs at the bottom to MES and ERP at the top, with data moving up and orders moving down](phase-1-data-and-protocols/01-factory-basics/images/automation-pyramid.gif)
 
-## Cara membaca
+**OT** (Operational Technology) is the world of sensors, motors and PLCs on the factory floor. **IT** is the world of backends, databases and dashboards. This repo teaches the bridge between them. Every lab runs on a plain Linux laptop with simulators, so you do not need to buy any hardware.
 
-Setiap materi punya folder sendiri di dalam folder fasenya. Isinya `README.md` yang menjelaskan konsep, kode yang benar-benar dijalankan, dan hal yang sempat membingungkan, ditambah folder `lab/` berisi kode yang bisa langsung dicoba. Foto benda asli seperti PLC dan sensor diambil dari Wikimedia Commons, dengan sumber dan lisensinya tercatat di [`gambar/SUMBER.md`](gambar/SUMBER.md).
+## How each lesson works
 
-## Daftar materi
+Every lesson is a folder with the same shape (see [`LESSON_TEMPLATE.md`](LESSON_TEMPLATE.md)):
 
-Tanda ✅ berarti selesai, 🟡 sedang dipelajari, dan ⬜ belum dimulai.
+- `README.md` explains each topic in detail: what it is, what happens when it runs, an example from the same bottle-filling line used everywhere, and why factories do it that way.
+- `images/` holds real photos of the equipment (from Wikimedia Commons, credited in each lesson) and animated GIFs for anything that moves: data on the wire, a scan cycle, a counter going up.
+- `lab/` holds code you run yourself. Every output shown in a lesson was produced by running that code.
 
-### Fase 1 · Data dan protokol
+Read the lessons in order. Each one builds on the register map and the bottle line from the earlier ones.
 
-| Materi | Isi | Status |
+## Curriculum
+
+### Phase 1 · Data and protocols
+
+| # | Lesson | What you learn |
 |---|---|---|
-| [Modbus TCP](fase-1-data-dan-protokol/01-modbus-tcp/) | Mesin, sensor, PLC, dan register. Empat jenis data Modbus, simulator pymodbus, client Go yang membaca dan menulis register, polling, alamat 0 vs 40001, nilai 32 bit. | 🟡 |
+| 01 | [Factory basics](phase-1-data-and-protocols/01-factory-basics/) | Sensors, actuators, digital and analog signals, the PLC and its scan cycle, the automation pyramid, OT versus IT. |
+| 02 | [Modbus TCP](phase-1-data-and-protocols/02-modbus-tcp/) | The four data areas, function codes, raw frames byte by byte, exceptions, writing coils safely, polling with reconnect, 40001 addresses, 32-bit word order, RTU and RS-485. |
 
-### Fase 2 · PLC
+### Phase 2 · PLC
 
-| Materi | Isi | Status |
+| # | Lesson | What you learn |
 |---|---|---|
-| PLC dasar | Input dan output digital, input analog, scan cycle, ladder logic, timer, counter, OpenPLC. | ⬜ |
-| PLC ke software | Peta register OpenPLC, backend membaca status mesin, menangani koneksi putus. | ⬜ |
+| 03 | [PLC fundamentals](phase-2-plc/03-plc-fundamentals/) | Digital and analog I/O, ladder logic, timers and counters, IEC 61131-3 languages, OpenPLC. |
+| 04 | [PLC to software](phase-2-plc/04-plc-to-software/) | Mapping PLC variables to Modbus addresses, reading machine state from a backend, handling disconnects. |
+| 05 | [Real hardware (optional)](phase-2-plc/05-real-hardware-optional/) | What changes with a real PLC or a Raspberry Pi running OpenPLC, wiring and safety basics. |
 
-### Fase 3 · Aliran data
+### Phase 3 · Data flow
 
-| Materi | Isi | Status |
+| # | Lesson | What you learn |
 |---|---|---|
-| MQTT dan Node-RED | Publish dan subscribe, topik, QoS, broker Mosquitto, flow Node-RED, Sparkplug B. | ⬜ |
-| Time-series dan keandalan | Skema tabel time-series, TimescaleDB, downsampling, buffer saat koneksi putus. | ⬜ |
-| OEE dan konteks produksi | Availability, performance, quality, alasan downtime, shift. | ⬜ |
+| 06 | [MQTT and Node-RED](phase-3-data-flow/06-mqtt-and-node-red/) | Publish and subscribe, topics, QoS, a Mosquitto broker, Node-RED flows, Sparkplug B. |
+| 07 | [Time series and reliability](phase-3-data-flow/07-time-series-and-reliability/) | Time-series tables, downsampling, buffering through outages, counter resets. |
+| 08 | [OEE and production context](phase-3-data-flow/08-oee-and-production-context/) | Availability, performance and quality, downtime reasons, shifts and orders. |
 
-### Fase 4 · SCADA dan standar
+### Phase 4 · SCADA and standards
 
-| Materi | Isi | Status |
+| # | Lesson | What you learn |
 |---|---|---|
-| SCADA dan HMI | Tag, alarm, tren dan historian, desain layar operator, FUXA atau Ignition. | ⬜ |
-| OPC UA | Address space, subscription, keamanan, node-opcua atau asyncua. | ⬜ |
-| Keamanan OT | Pemisahan jaringan IT dan OT, read-only dulu, IEC 62443. | ⬜ |
+| 09 | [SCADA and HMI](phase-4-scada-and-standards/09-scada-and-hmi/) | Tags, alarms, trends and historians, operator screen design. |
+| 10 | [OPC UA](phase-4-scada-and-standards/10-opc-ua/) | The address space, browsing, subscriptions, security modes. |
+| 11 | [OT security](phase-4-scada-and-standards/11-ot-security/) | Network zones, read-only first, IEC 62443 basics. |
 
-### Proyek portofolio
+### Project
 
-| Materi | Isi | Status |
+| # | Lesson | What you build |
 |---|---|---|
-| Mini Line Monitor | OpenPLC, backend Go, PostgreSQL, dashboard Next.js, dan Docker Compose dalam satu sistem yang bisa didemokan. | ⬜ |
+| 12 | [Portfolio project: Mini Line Monitor](project/12-mini-line-monitor/) | OpenPLC, a Go collector with store and forward, PostgreSQL and a Next.js dashboard, started with one command. |
 
-### Fase 5 · AI di data pabrik
+### Phase 5 · AI on plant data
 
-| Materi | Isi | Status |
+| # | Lesson | What you learn |
 |---|---|---|
-| Deteksi anomali | Statistik sederhana dan Isolation Forest. | ⬜ |
-| Predictive maintenance | Tren degradasi dan perkiraan sisa umur pakai. | ⬜ |
-| Computer vision untuk QC | Dataset produk OK dan NG, klasifikasi dengan YOLO. | ⬜ |
-| Asisten LLM produksi | RAG dari manual mesin dan tool use ke PostgreSQL. | ⬜ |
+| 13 | [Anomaly detection](phase-5-ai-on-plant-data/13-anomaly-detection/) | Spotting unusual sensor behaviour with simple statistics and Isolation Forest. |
+| 14 | [Predictive maintenance](phase-5-ai-on-plant-data/14-predictive-maintenance/) | Degradation trends and estimating remaining useful life. |
+| 15 | [Computer vision for quality control](phase-5-ai-on-plant-data/15-computer-vision-qc/) | Classifying good and defective products from camera images. |
+| 16 | [LLM production assistant](phase-5-ai-on-plant-data/16-llm-production-assistant/) | Answering questions from machine manuals and production data with retrieval and tool use. |
 
-## Alat yang dipakai
+## Tools
 
-Python dengan [uv](https://docs.astral.sh/uv/) untuk simulator, Go untuk client dan backend, lalu di fase berikutnya OpenPLC, Mosquitto, Node-RED, PostgreSQL, dan Docker. Versi yang dipakai dicatat di README tiap materi.
+- **Go** for clients, collectors and backends ([simonvetter/modbus](https://github.com/simonvetter/modbus) for Modbus).
+- **Python** with [uv](https://docs.astral.sh/uv/) for simulators and AI ([pymodbus](https://github.com/pymodbus-dev/pymodbus)).
+- Later lessons add OpenPLC, an MQTT broker, Node-RED, OPC UA and a time-series database. Exact versions are listed in each lesson.
+
+## Repository layout
+
+```
+phase-N-name/NN-lesson/   one lesson: README.md, images/, lab/
+project/                  the portfolio project
+tools/animations/         scripts that generate every GIF and diagram (Pillow)
+tools/fetch_commons.py    downloads freely licensed photos from Wikimedia Commons
+LESSON_TEMPLATE.md        the structure every lesson follows
+```
+
+## Credits and licence
+
+Photos come from Wikimedia Commons under free licences; the author and licence of each one are listed at the bottom of the lesson that uses it. Animations and diagrams are generated by the scripts in [`tools/animations/`](tools/animations/).

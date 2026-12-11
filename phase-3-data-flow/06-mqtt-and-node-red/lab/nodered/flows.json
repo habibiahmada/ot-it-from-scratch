@@ -1,0 +1,78 @@
+[
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "Bottle line alarms"
+  },
+  {
+    "id": "broker1",
+    "type": "mqtt-broker",
+    "name": "lab broker",
+    "broker": "localhost",
+    "port": "1883",
+    "clientid": "node-red",
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "in1",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "motor temp (any line)",
+    "topic": "plant1/+/filler/motor_temp",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "broker1",
+    "x": 160, "y": 100,
+    "wires": [["check1", "dbg_in"]]
+  },
+  {
+    "id": "check1",
+    "type": "function",
+    "z": "tab1",
+    "name": "over 46.0 °C?",
+    "func": "// msg.payload is the JSON the Go gateway published, e.g. {\"value\":45.6,\"ts\":\"...\"}\nconst limit = 46.0;\nif (msg.payload.value < limit) {\n    return null; // below the limit: stop here, send nothing\n}\nconst line = msg.topic.split('/')[1];\nmsg.topic = `plant1/${line}/filler/alarm`;\nmsg.payload = { alarm: 'motor_hot', value: msg.payload.value, limit: limit, ts: msg.payload.ts };\nreturn msg;",
+    "outputs": 1,
+    "x": 400, "y": 100,
+    "wires": [["out1", "dbg_alarm"]]
+  },
+  {
+    "id": "out1",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "publish alarm",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "broker": "broker1",
+    "x": 630, "y": 80,
+    "wires": []
+  },
+  {
+    "id": "dbg_in",
+    "type": "debug",
+    "z": "tab1",
+    "name": "temp in",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 390, "y": 180,
+    "wires": []
+  },
+  {
+    "id": "dbg_alarm",
+    "type": "debug",
+    "z": "tab1",
+    "name": "alarm out",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 630, "y": 140,
+    "wires": []
+  }
+]
