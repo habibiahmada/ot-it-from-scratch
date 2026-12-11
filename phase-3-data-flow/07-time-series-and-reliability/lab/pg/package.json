@@ -1,0 +1,11 @@
+{
+  "name": "lab-postgres",
+  "private": true,
+  "description": "Real PostgreSQL (PGlite, compiled to WebAssembly) behind a normal Postgres socket, so the lab runs without Docker.",
+  "scripts": {
+    "db": "pglite-server --db=./data --port=5432 --max-connections=4"
+  },
+  "dependencies": {
+    "@electric-sql/pglite-socket": "0.3.3"
+  }
+}

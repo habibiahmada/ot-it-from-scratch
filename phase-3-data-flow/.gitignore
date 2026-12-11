@@ -1,0 +1,9 @@
+# Lab artefacts (re-created when you run the labs)
+**/lab/pg/node_modules/
+**/lab/pg/data/
+**/lab/buffer.db*
+**/lab/nodered/node_modules/
+**/lab/nodered/.config*.json
+**/lab/nodered/.flows*.backup
+**/lab/nodered/settings.js
+**/lab/nodered/lib/

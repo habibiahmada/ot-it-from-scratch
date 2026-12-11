@@ -1,0 +1,29 @@
+# Bottle filler event log for production day 2026-12-10 (plant time, UTC+07:00).
+# state rows come from coil 0 (conveyor running) plus the reason the operator picked.
+# counter rows are snapshots of the PLC's lifetime counters (total bottles, rejects).
+ts,kind,value,reason
+2026-12-10T06:00:00+07:00,counter,1234567/20000,
+2026-12-10T06:00:00+07:00,state,RUNNING,
+2026-12-10T07:42:00+07:00,state,STOPPED,Bottle jam
+2026-12-10T08:05:00+07:00,state,RUNNING,
+2026-12-10T09:12:00+07:00,state,STOPPED,
+2026-12-10T09:13:10+07:00,state,RUNNING,
+2026-12-10T10:00:00+07:00,state,STOPPED,Meal break
+2026-12-10T10:30:00+07:00,state,RUNNING,
+2026-12-10T11:15:00+07:00,state,STOPPED,No caps (material)
+2026-12-10T11:40:00+07:00,state,RUNNING,
+2026-12-10T14:00:00+07:00,counter,1245417/20160,
+2026-12-10T15:30:00+07:00,state,STOPPED,Motor overheat
+2026-12-10T16:10:00+07:00,state,RUNNING,
+2026-12-10T18:00:00+07:00,state,STOPPED,Meal break
+2026-12-10T18:30:00+07:00,state,RUNNING,
+2026-12-10T20:05:00+07:00,state,STOPPED,Changeover
+2026-12-10T20:17:00+07:00,state,RUNNING,
+2026-12-10T22:00:00+07:00,counter,1256437/20570,
+2026-12-10T23:50:00+07:00,state,STOPPED,No caps (material)
+2026-12-11T00:20:00+07:00,state,RUNNING,
+2026-12-11T02:00:00+07:00,state,STOPPED,Meal break
+2026-12-11T02:30:00+07:00,state,RUNNING,
+2026-12-11T04:10:00+07:00,state,STOPPED,Bottle jam
+2026-12-11T04:25:00+07:00,state,RUNNING,
+2026-12-11T06:00:00+07:00,counter,1267837/20665,
