@@ -1,0 +1,8 @@
+{
+  "name": "bottle-line-opcua-node-client",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "node-opcua-client": "2.192.0"
+  }
+}
